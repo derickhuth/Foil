@@ -122,7 +122,6 @@ class SectionFeature(ABC):
         if App.GuiUp & hasattr(sk, 'ViewObject'):
             cls.view_provider(getattr(sk, 'ViewObject'))
 
-        # TODO: any initialization of section object
         sk.touch()
         doc.recompute()
         return sec
