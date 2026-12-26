@@ -14,8 +14,6 @@ FreeCAD loading sequence:
 Keep this file fast - it runs on every FreeCAD GUI startup.
 """
 
-import FreeCAD as App
-
 from .resources import Resources
 from .commands import DataSectionCommand, NACA4SectionCommand
 from .workbench import AirFoilGeneratorWorkbench
