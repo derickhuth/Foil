@@ -28,7 +28,6 @@ Resources.gui_register_translations()
 DataSectionCommand.Install()
 NACA4SectionCommand.Install()
 
-
 # Example workbench
 AirFoilGeneratorWorkbench.Install()
 
