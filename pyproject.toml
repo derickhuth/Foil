@@ -1,0 +1,43 @@
+# References:
+# https://packaging.python.org/en/latest/specifications/declaring-project-metadata/
+# https://packaging.python.org/en/latest/guides/packaging-namespace-packages/#native-namespace-packages
+# https://packaging.python.org/en/latest/guides/single-sourcing-package-version/
+# https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "freecad-AirFoilGenerator"
+dynamic = ["version"]
+description = "AirFoilGenerator does something cool."
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = [
+    "LICENSE-Code",
+    "LICENSE-Assets"
+]
+maintainers = [
+    {name = "derickhuth", email = "derickhuth@gmail.com"},
+]
+requires-python = ">=3.11"
+
+
+[dependency-groups]
+dev = [
+    "PySide6",
+    "ruff",
+    "codespell",
+    "freecad-typings",
+]
+
+[project.urls]
+source = "https://github.com/derickhuth/AirfoilGenerator.git"
+
+[tool.hatch.version]
+path = "freecad/AirFoilGenerator/version.py"
+# Hatchling looks for __version__ = "..." by default
+
+[tool.hatch.build.targets.wheel]
+packages = ["freecad"]
