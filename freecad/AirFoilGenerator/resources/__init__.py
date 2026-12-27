@@ -2,7 +2,7 @@
 
 import importlib.resources
 
-import os
+import os.path
 from urllib.request import urlopen
 from typing import ClassVar
 
@@ -45,7 +45,6 @@ class Resources:
             return False
 
         icons = str(cls._pkg / "icons")
-        App.Console.PrintLog(f"Installing {__name__}: icons={icons}\n")
         App.Gui.addIconPath(icons)
         cls._gui_icons_added = True
         return True
@@ -68,27 +67,26 @@ class Resources:
     
     @classmethod
     def selig_profiles(cls) -> list[str]:
-        selig_dir = cls._pkg / "profiles" / "selig"
-        def ck(df: str) -> bool:
-            return df.endswith(".dat")
-        return list(df[:-4] for df in filter(ck, os.listdir(str(selig_dir))))
+        ls_file = str((cls._pkg / "profiles").joinpath( "selig.txt"))
+        with open(ls_file, 'r') as f:
+            return [line.strip()[:-4] for line in f.readlines()]
     
     @classmethod
-    def selig_local_profile_path(cls, profile: str) -> str:
+    def _selig_profile_path(cls, profile: str) -> str:
         selig_dir = cls._pkg / "profiles" / "selig"
         return str(selig_dir.joinpath(profile + ".dat"))
 
     @classmethod
-    def selig_web_profile_path(cls, profile: str) -> str:
+    def _selig_profile_url(cls, profile: str) -> str:
         return cls._selig_url + profile + ".dat"
 
     @classmethod
-    def load_selig_local_profile(cls, profile: str) -> list[Point2[float]]:
-        with open(cls.selig_local_profile_path(profile)) as f:
+    def load_selig_profile(cls, profile: str) -> list[Point2[float]]:
+        path = cls._selig_profile_path(profile)
+        if not os.path.exists(path):
+            with open(path, 'w') as f:
+                url_path = cls._selig_profile_url(profile)
+                with urlopen(url_path) as r:
+                    f.write(r.read())
+        with open(path, 'r') as f:
             return parse_point2_list(f.readlines())
-
-    @classmethod
-    def load_selig_web_profile(cls, profile: str) -> list[Point2[float]]:
-        with urlopen(cls.selig_web_profile_path(profile)) as f:
-            return parse_point2_list(f.readlines())
-

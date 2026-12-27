@@ -14,7 +14,7 @@ class DataSectionGeometry(ChordLineSectionGeometry):
     @override
     def _normalized_points(self, sk: SketchObject) -> list[Point2[float]]:
         profile: str = sk.Profile
-        return Resources.load_selig_local_profile(profile)
+        return Resources.load_selig_profile(profile)
 
 
 class DataSectionFeature(ChordLineSectionFeature):
