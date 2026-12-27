@@ -17,13 +17,13 @@ from .commands import DataSectionCommand, NACA4SectionCommand
 class AirFoilGeneratorWorkbench(Gui.Workbench):
     MenuText: ClassVar[str] = "Foil"
     ToolTip: ClassVar[str] = "Foil workbench"
-    Icon: ClassVar[object | None] = Resources.icon("AirFoilGenerator-wb.svg")
+    Icon: ClassVar[object | None] = Resources.icon("Foil-wb.svg")
 
     @override
     def Initialize(self) -> None:
         commands = [DataSectionCommand.name(), NACA4SectionCommand.name()]
-        self.appendToolbar("AirFoilGenerator", commands)
-        self.appendMenu("AirFoilGenerator", commands)
+        self.appendToolbar("Foil", commands)
+        self.appendMenu("Foil", commands)
 
     def Activated(self) -> None:
         pass
@@ -33,7 +33,7 @@ class AirFoilGeneratorWorkbench(Gui.Workbench):
 
     @override
     def ContextMenu(self, recipient: object) -> None:
-        self.appendContextMenu("", [
+        self.appendContextMenu("Foil", [
             DataSectionCommand.name(),
             NACA4SectionCommand.name()])
 

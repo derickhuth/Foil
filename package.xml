@@ -64,11 +64,11 @@
         <other/>
 
         <workbench>
-            <name>AirFoilGenerator</name>
+            <name>Foil</name>
             <classname>AirFoilGeneratorWorkbench</classname>
             <description>Foil workbench</description>
             <subdirectory>./</subdirectory>
-            <icon>freecad/AirFoilGenerator/resources/icons/AirFoilGenerator-wb.svg</icon>
+            <icon>freecad/AirFoilGenerator/resources/icons/Foil-wb.svg</icon>
         </workbench>
 
     </content>
