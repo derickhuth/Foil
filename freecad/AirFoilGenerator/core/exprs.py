@@ -7,7 +7,6 @@ import math
 type ExprType = 'Expr'
 type ExprValue = float | int | bool
 type ExprInput = str | ExprValue | ExprType
-type FoldOutput = tuple[bool, ExprType | ExprValue]
 
 
 class Expr(ABC):
