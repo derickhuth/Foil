@@ -6,8 +6,8 @@
 
     <!--[ Info ]-->
 
-    <name>AirFoilGenerator</name>
-    <description>AirFoilGenerator generates airfoil sections.</description>
+    <name>Foil</name>
+    <description>Foil generates airfoil profiles from sketches.</description>
     <version>0.1.0</version>
     <date>2026-12-16</date>
 
@@ -15,7 +15,7 @@
 
     <!--NOTE: Examples only, this Template does *not* actually require these versions -->
     <freecadmin>1.1.1</freecadmin>
-    <pythonmin>3.10</pythonmin>
+    <pythonmin>3.11</pythonmin>
 
     <!--[ Dependencies ]-->
 
@@ -35,7 +35,7 @@
 
     <!--[ Maintainers ]-->
 
-    <maintainer email="derickhuth@gmail.com">derickhuth</maintainer>
+    <maintainer email="derickhuth@gmail.com">Derick Huth</maintainer>
 
     <!--[ Authors ]-->
 
@@ -53,21 +53,20 @@
 
     <!--[ Urls ]-->
 
-    <url type="repository" branch="main">https://github.com/derickhuth/AirfoilGenerator.git</url>
-    <url type="documentation">https://github.com/derickhuth/AirfoilGenerator.git/tree/main/freecad/AirFoilGenerator/resources/docs/</url>
-    <url type="bugtracker">https://github.com/derickhuth/AirfoilGenerator.git/issues/</url>
-    <url type="readme">https://github.com/derickhuth/AirfoilGenerator.git/refs/heads/main/freecad/AirFoilGenerator/resources/docs/Overview.md</url>
+    <url type="repository" branch="main">https://github.com/derickhuth/Foil.git</url>
+    <url type="documentation">https://github.com/derickhuth/Foil.git/tree/main/freecad/AirFoilGenerator/resources/docs/</url>
+    <url type="bugtracker">https://github.com/derickhuth/Foil.git/issues/</url>
+    <url type="readme">https://github.com/derickhuth/Foil.git/refs/heads/main/freecad/AirFoilGenerator/resources/docs/Overview.md</url>
 
     <!--[ Content ]-->
 
     <content>
         <other/>
 
-        <!-- Example stuff -->
         <workbench>
             <name>AirFoilGenerator</name>
             <classname>AirFoilGeneratorWorkbench</classname>
-            <description>Example workbench</description>
+            <description>Foil workbench</description>
             <subdirectory>./</subdirectory>
             <icon>freecad/AirFoilGenerator/resources/icons/AirFoilGenerator-wb.svg</icon>
         </workbench>

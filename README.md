@@ -1,10 +1,10 @@
-# AirFoilGenerator
+# Foil
 
-AirFoilGenerator does something cool.
+Foil generates airfoil profiles as sketches
 
 ## Dependencies
 
-
+None yet
 
 ## Quick Start
 
@@ -12,5 +12,5 @@ TODO: add details here
 
 ## Maintainer
 
-derickhuth
+Derick Huth
 derickhuth@gmail.com

@@ -11,7 +11,7 @@ build-backend = "hatchling.build"
 [project]
 name = "freecad-AirFoilGenerator"
 dynamic = ["version"]
-description = "AirFoilGenerator does something cool."
+description = "Foil generates airfoil profiles from sketches."
 readme = "README.md"
 license = "GPL-3.0-or-later"
 license-files = [
@@ -19,7 +19,7 @@ license-files = [
     "LICENSE-Assets"
 ]
 maintainers = [
-    {name = "derickhuth", email = "derickhuth@gmail.com"},
+    {name = "Derick Huth", email = "derickhuth@gmail.com"},
 ]
 requires-python = ">=3.11"
 
@@ -33,7 +33,7 @@ dev = [
 ]
 
 [project.urls]
-source = "https://github.com/derickhuth/AirfoilGenerator.git"
+source = "https://github.com/derickhuth/Foil.git"
 
 [tool.hatch.version]
 path = "freecad/AirFoilGenerator/version.py"

@@ -1,7 +1,7 @@
 [project]
-authors = ["derickhuth <derickhuth@gmail.com>"]
+authors = ["Derick Huth <derickhuth@gmail.com>"]
 channels = ["freecad/label/dev", "conda-forge"]
-description = "AirFoilGenerator does something cool."
+description = "Foil generates airfoil profiles from sketches"
 name = "freecad.AirFoilGenerator"
 platforms = ["osx-arm64", "linux-aarch64", "linux-64", "win-64", "osx-64"]
 version = "0.1.0"
