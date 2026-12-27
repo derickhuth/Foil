@@ -51,7 +51,7 @@ class DataSectionCommand(SectionCommand):
     
     def GetResources(self) -> dict[str, str]:
         return {
-            "Pixmap": Resources.icon("AirFoilGenerator.svg"),
+            "Pixmap": Resources.icon("DataSectionCMD.svg"),
             "MenuText": "Data Section",
             "ToolTip": "Generates an airfoil section from a database",
         }
@@ -73,7 +73,7 @@ class NACA4SectionCommand(SectionCommand):
 
     def GetResources(self) -> dict[str, str]:
         return {
-            "Pixmap": Resources.icon("AirFoilGenerator.svg"),
+            "Pixmap": Resources.icon("Naca4SectionCMD.svg"),
             "MenuText": "NACA4 Section",
             "ToolTip": "Generates a NACA4 section",
         }
