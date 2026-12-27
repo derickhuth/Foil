@@ -117,7 +117,7 @@ class CondExpr(Expr):
 
 
 class FuncExpr(Expr):
-    def __init__(self, func, args):
+    def __init__(self, func: str, args: list[ExprInput]):
         super().__init__()
         self._func = func
         self._args = [expr(a) for a in args]
