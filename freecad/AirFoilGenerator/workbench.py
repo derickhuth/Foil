@@ -1,7 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-"""Example FreeCAD Workbench."""
-
 from typing import ClassVar, override
 
 import FreeCAD as App
