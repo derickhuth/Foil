@@ -5,7 +5,9 @@ from typing import override
 import math
 
 type ExprType = 'Expr'
-type ExprInput = str | float | int | ExprType
+type ExprValue = float | int | bool
+type ExprInput = str | ExprValue | ExprType
+type FoldOutput = tuple[bool, ExprType | ExprValue]
 
 
 class Expr(ABC):
@@ -64,17 +66,17 @@ class Expr(ABC):
 
 
 class AtomExpr(Expr):
-    def __init__(self, value: float | int | str) -> None:
+    def __init__(self, value: ExprValue | str) -> None:
         super().__init__()
-        self._value: str = str(value)
+        self._value: ExprValue | str = value
 
     @override
     def __str__(self) -> str:
-        return self._value
+        return str(self._value)
 
     @override
     def py_expr_str(self) -> str:
-        return self._value
+        return str(self._value)
 
 
 class BinaryExpr(Expr):
