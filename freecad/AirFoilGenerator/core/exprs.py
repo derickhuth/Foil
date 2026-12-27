@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 from abc import ABC, abstractmethod
+from typing import override
 import math
 
 
@@ -25,52 +26,84 @@ class Expr(ABC):
 
     @abstractmethod
     def __str__(self) -> str:
-        pass
+        ...
+
+    @abstractmethod
+    def py_expr_str(self) -> str:
+        ...
 
 
 class AtomExpr(Expr):
-    def __init__(self, value) -> None:
+    def __init__(self, value: float | int | str) -> None:
         super().__init__()
-        self.value_ = str(value)
-    
+        self._value: str = str(value)
+
+    @override
     def __str__(self) -> str:
-        return self.value_
+        return self._value
+
+    @override
+    def py_expr_str(self) -> str:
+        return self._value
 
 
 class BinaryExpr(Expr):
-    def __init__(self, op, lhs, rhs) -> None:
+    def __init__(self, op: str, lhs: Expr, rhs: Expr) -> None:
         super().__init__()
-        self.op_ = op
-        self.lhs_ = lhs
-        self.rhs_ = rhs
-    
+        self._op = op
+        self._lhs = lhs
+        self._rhs = rhs
+
+    @override
     def __str__(self) -> str:
-        return f"({self.lhs_} {self.op_} {self.rhs_})"
+        return f"({self._lhs} {self._op} {self._rhs})"
+
+    @override
+    def py_expr_str(self) -> str:
+        l_expr = self._lhs.py_expr_str()
+        r_expr = self._rhs.py_expr_str()
+        if self._op == '^':
+            return f"({l_expr} ** {r_expr})"
+        return f"({l_expr} {self._op} {r_expr})"
 
 
 class CondExpr(Expr):
-    def __init__(self, cond, t_expr, f_expr):
+    def __init__(self, cond: Expr, t_expr: Expr, f_expr: Expr):
         super().__init__()
-        self.cond_ = cond
-        self.t_expr_ = t_expr
-        self.f_expr_ = f_expr
-    
+        self._cond = cond
+        self._t_expr = t_expr
+        self._f_expr = f_expr
+
+    @override
     def __str__(self) -> str:
-        return f"({self.cond_} ? {self.t_expr_} : {self.f_expr_})"
+        return f"({self._cond} ? {self._t_expr} : {self._f_expr})"
+
+    @override
+    def py_expr_str(self) -> str:
+        c = self._cond.py_expr_str()
+        t = self._t_expr.py_expr_str()
+        f = self._f_expr.py_expr_str()
+        return f"({t} if {c} else {f})"
 
 
 class FuncExpr(Expr):
     def __init__(self, func, args):
         super().__init__()
-        self.func_ = func
-        self.args_ = [expr(a) for a in args]
-    
+        self._func = func
+        self._args = [expr(a) for a in args]
+
+    @override
     def __str__(self) -> str:
-        astr = ', '.join(str(e) for e in self.args_)
-        return f"{self.func_}({astr})"
+        astr = ', '.join(str(e) for e in self._args)
+        return f"{self._func}({astr})"
+
+    @override
+    def py_expr_str(self) -> str:
+        astr = ', '.join(e.py_expr_str() for e in self._args)
+        return f"{self._func}({astr})"
 
 
-def expr(v) -> Expr:
+def expr(v: str | float | int | Expr) -> Expr:
     if isinstance(v, Expr):
         return v
     return AtomExpr(v)
@@ -81,19 +114,19 @@ cexpr = CondExpr
 fexpr = FuncExpr
 
 
-def esqrt(e):
+def esqrt(e: float | int | Expr):
     if isinstance(e, Expr):
         return fexpr('sqrt', [e])
     return math.sqrt(e)
 
 
-def esin(e):
+def esin(e: float | int | Expr):
     if isinstance(e, Expr):
         return fexpr('sin', [e])
     return math.sin(e)
 
 
-def ecos(e):
+def ecos(e: float | int | Expr):
     if isinstance(e, Expr):
         return fexpr('cos', [e])
     return math.cos(e)
