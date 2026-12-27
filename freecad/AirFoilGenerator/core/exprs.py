@@ -133,7 +133,7 @@ class FuncExpr(Expr):
         return f"{self._func}({astr})"
 
 
-def expr(v: str | float | int | Expr) -> Expr:
+def expr(v: ExprInput) -> Expr:
     if isinstance(v, Expr):
         return v
     return AtomExpr(v)
