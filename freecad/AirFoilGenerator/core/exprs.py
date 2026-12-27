@@ -7,9 +7,6 @@ import math
 type ExprType = 'Expr'
 type ExprInput = str | float | int | ExprType
 
-type ExprType = 'Expr'
-type ExprInput = str | float | int | ExprType
-
 
 class Expr(ABC):
     def __init__(self) -> None:
