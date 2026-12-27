@@ -13,46 +13,46 @@ class Expr(ABC):
     def __init__(self) -> None:
         pass
     
-    def __add__(self, rhs: ExprInput) -> Expr:
+    def __add__(self, rhs: ExprInput) -> ExprType:
         return bexpr('+', self, expr(rhs))
 
-    def __sub__(self, rhs: ExprInput) -> Expr:
+    def __sub__(self, rhs: ExprInput) -> ExprType:
         return bexpr('-', self, expr(rhs))
 
-    def __mul__(self, rhs: ExprInput) -> Expr:
+    def __mul__(self, rhs: ExprInput) -> ExprType:
         return bexpr('*', self, expr(rhs))
 
-    def __truediv__(self, rhs: ExprInput) -> Expr:
+    def __truediv__(self, rhs: ExprInput) -> ExprType:
         return bexpr('/', self, expr(rhs))
 
-    def __pow__(self, rhs: ExprInput) -> Expr:
+    def __pow__(self, rhs: ExprInput) -> ExprType:
         return bexpr('^', self, expr(rhs))
 
-    def __lt__(self, rhs: ExprInput) -> Expr:
+    def __lt__(self, rhs: ExprInput) -> ExprType:
         return bexpr('<', self, expr(rhs))
 
-    def __le__(self, rhs: ExprInput) -> Expr:
+    def __le__(self, rhs: ExprInput) -> ExprType:
         return bexpr('<=', self, expr(rhs))
 
-    def __gt__(self, rhs: ExprInput) -> Expr:
+    def __gt__(self, rhs: ExprInput) -> ExprType:
         return bexpr('>', self, expr(rhs))
 
-    def __ge__(self, rhs: ExprInput) -> Expr:
+    def __ge__(self, rhs: ExprInput) -> ExprType:
         return bexpr('>=', self, expr(rhs))
 
-    def __radd__(self, lhs: ExprInput) -> Expr:
+    def __radd__(self, lhs: ExprInput) -> ExprType:
         return bexpr('+', expr(lhs), self)
 
-    def __rsub__(self, lhs: ExprInput) -> Expr:
+    def __rsub__(self, lhs: ExprInput) -> ExprType:
         return bexpr('-', expr(lhs), self)
 
-    def __rmul__(self, lhs: ExprInput) -> Expr:
+    def __rmul__(self, lhs: ExprInput) -> ExprType:
         return bexpr('*', expr(lhs), self)
 
-    def __rtruediv__(self, lhs: ExprInput) -> Expr:
+    def __rtruediv__(self, lhs: ExprInput) -> ExprType:
         return bexpr('/', expr(lhs), self)
 
-    def __rpow__(self, lhs: ExprInput) -> Expr:
+    def __rpow__(self, lhs: ExprInput) -> ExprType:
         return bexpr('^', expr(lhs), self)
 
     @abstractmethod
