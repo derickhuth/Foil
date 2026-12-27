@@ -5,24 +5,55 @@ from typing import override
 import math
 
 
+type ExprType = 'Expr'
+type ExprInput = str | float | int | ExprType
+
+
 class Expr(ABC):
     def __init__(self) -> None:
         pass
     
-    def __add__(self, rhs): return bexpr('+', self, expr(rhs))
-    def __sub__(self, rhs): return bexpr('-', self, expr(rhs))
-    def __mul__(self, rhs): return bexpr('*', self, expr(rhs))
-    def __truediv__(self, rhs): return bexpr('/', self, expr(rhs))
-    def __pow__(self, rhs): return bexpr('^', self, expr(rhs))
-    def __lt__(self, rhs): return bexpr('<', self, expr(rhs))
-    def __le__(self, rhs): return bexpr('<=', self, expr(rhs))
-    def __gt__(self, rhs): return bexpr('>', self, expr(rhs))
-    def __ge__(self, rhs): return bexpr('>=', self, expr(rhs)) 
-    def __radd__(self, lhs): return bexpr('+', expr(lhs), self)
-    def __rsub__(self, lhs): return bexpr('-', expr(lhs), self)
-    def __rmul__(self, lhs): return bexpr('*', expr(lhs), self)
-    def __rtruediv__(self, lhs): return bexpr('/', expr(lhs), self)
-    def __rpow__(self, lhs): return bexpr('^', expr(lhs), self)
+    def __add__(self, rhs: ExprInput) -> Expr:
+        return bexpr('+', self, expr(rhs))
+
+    def __sub__(self, rhs: ExprInput) -> Expr:
+        return bexpr('-', self, expr(rhs))
+
+    def __mul__(self, rhs: ExprInput) -> Expr:
+        return bexpr('*', self, expr(rhs))
+
+    def __truediv__(self, rhs: ExprInput) -> Expr:
+        return bexpr('/', self, expr(rhs))
+
+    def __pow__(self, rhs: ExprInput) -> Expr:
+        return bexpr('^', self, expr(rhs))
+
+    def __lt__(self, rhs: ExprInput) -> Expr:
+        return bexpr('<', self, expr(rhs))
+
+    def __le__(self, rhs: ExprInput) -> Expr:
+        return bexpr('<=', self, expr(rhs))
+
+    def __gt__(self, rhs: ExprInput) -> Expr:
+        return bexpr('>', self, expr(rhs))
+
+    def __ge__(self, rhs: ExprInput) -> Expr:
+        return bexpr('>=', self, expr(rhs))
+
+    def __radd__(self, lhs: ExprInput) -> Expr:
+        return bexpr('+', expr(lhs), self)
+
+    def __rsub__(self, lhs: ExprInput) -> Expr:
+        return bexpr('-', expr(lhs), self)
+
+    def __rmul__(self, lhs: ExprInput) -> Expr:
+        return bexpr('*', expr(lhs), self)
+
+    def __rtruediv__(self, lhs: ExprInput) -> Expr:
+        return bexpr('/', expr(lhs), self)
+
+    def __rpow__(self, lhs: ExprInput) -> Expr:
+        return bexpr('^', expr(lhs), self)
 
     @abstractmethod
     def __str__(self) -> str:
