@@ -2,6 +2,7 @@
 
 import importlib.resources
 
+import os
 import os.path
 from urllib.request import urlopen
 from typing import ClassVar
@@ -74,6 +75,8 @@ class Resources:
     @classmethod
     def _selig_profile_path(cls, profile: str) -> str:
         selig_dir = cls._pkg / "profiles" / "selig"
+        if not os.path.exists(str(selig_dir)):
+            os.makedirs(str(selig_dir))
         return str(selig_dir.joinpath(profile + ".dat"))
 
     @classmethod
