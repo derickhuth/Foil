@@ -4,6 +4,8 @@ from abc import ABC, abstractmethod
 from typing import override
 import math
 
+type ExprType = 'Expr'
+type ExprInput = str | float | int | ExprType
 
 type ExprType = 'Expr'
 type ExprInput = str | float | int | ExprType
