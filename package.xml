@@ -56,7 +56,7 @@
     <url type="repository" branch="main">https://github.com/derickhuth/Foil.git</url>
     <url type="documentation">https://github.com/derickhuth/Foil.git/tree/main/freecad/AirFoilGenerator/resources/docs/</url>
     <url type="bugtracker">https://github.com/derickhuth/Foil.git/issues/</url>
-    <url type="readme">https://github.com/derickhuth/Foil.git/refs/heads/main/freecad/AirFoilGenerator/resources/docs/Overview.md</url>
+    <url type="readme">https://github.com/derickhuth/Foil.git/blob/main/freecad/AirFoilGenerator/resources/docs/Overview.md</url>
 
     <!--[ Content ]-->
 
