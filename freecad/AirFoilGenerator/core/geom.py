@@ -127,6 +127,17 @@ def scale2[T](s: T) -> Scale2[T]:
     return Scale2[T](s)
 
 
-def to_vector(p: Point2[float]) -> App.Vector:
-    return App.Vector(p.x, p.y, 0)
+i_vec = App.Vector(1.0, 0.0, 0.0)
+j_vec = App.Vector(0.0, 1.0, 0.0)
+k_vec = App.Vector(0.0, 0.0, 1.0)
 
+
+def to_vector(
+    p: Point2[float],
+    i: App.Vector = i_vec,
+    j: App.Vector = j_vec) -> App.Vector:
+    return p.x * i + p.y * j
+
+
+def from_vector(v: App.Vector) -> Point2[float]:
+    return point2(v.x, v.y)

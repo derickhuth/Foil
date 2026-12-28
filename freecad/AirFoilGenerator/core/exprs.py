@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 from abc import ABC, abstractmethod
-from typing import override
+from typing import overload, override
 import math
 
 type ExprType = 'Expr'
@@ -144,6 +144,11 @@ bexpr = BinaryExpr
 cexpr = CondExpr
 fexpr = FuncExpr
 
+@overload
+def esqrt(e: float | int) -> float: ...
+@overload
+def esqrt(e: Expr) -> Expr: ...
+
 
 def esqrt(e: float | int | Expr):
     if isinstance(e, Expr):
@@ -151,10 +156,22 @@ def esqrt(e: float | int | Expr):
     return math.sqrt(e)
 
 
+@overload
+def esin(e: float | int) -> float: ...
+@overload
+def esin(e: Expr) -> Expr: ...
+
+
 def esin(e: float | int | Expr):
     if isinstance(e, Expr):
         return fexpr('sin', [e])
     return math.sin(e)
+
+
+@overload
+def ecos(e: float | int) -> float: ...
+@overload
+def ecos(e: Expr) -> Expr: ...
 
 
 def ecos(e: float | int | Expr):
