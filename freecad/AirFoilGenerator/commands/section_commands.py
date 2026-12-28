@@ -67,10 +67,10 @@ class DataSectionCommand(SectionCommand):
         return DataSectionFeature
 
 
-# noinspection method-may-be-static
 class NACA4SectionCommand(SectionCommand):
     _name: ClassVar[str] = "AirFoilGenerator_NACA4SectionCommand"
 
+    # noinspection method-may-be-static
     def GetResources(self) -> dict[str, str]:
         return {
             "Pixmap": Resources.icon("Naca4SectionCMD.svg"),
