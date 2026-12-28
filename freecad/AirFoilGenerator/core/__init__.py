@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-from typing import Any, TypeVar, cast
+from typing import Any, TypeVar
 
 from .exprs import Expr, AtomExpr, BinaryExpr, CondExpr, FuncExpr, \
     expr, bexpr, cexpr, fexpr, esqrt, ecos, esin, \
@@ -15,10 +15,11 @@ from .draw import SketchObject, BodyObject, \
 _T = TypeVar("_T")
 
 
+# noinspection unused-parameter
 def get_proxy(tp: type[_T], obj: Any) -> _T:
     return obj.Proxy
 
 
 def set_proxy(obj: Any, proxy: Any) -> None:
-    obj.Proxy = obj
+    obj.Proxy = proxy
 
