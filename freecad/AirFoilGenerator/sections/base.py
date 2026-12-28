@@ -8,9 +8,10 @@ import FreeCADGui as Gui
 import Part
 import Sketcher
 
-from ..core import BodyObject, SketchObject, Point2, point2, \
-    DrawFaceFunc, draw_polyline_face, draw_bspline_face, \
-    move2, rot2, scale2
+from ..core import BodyObject, SketchObject, \
+    set_proxy, \
+    Point2, point2, move2, rot2, scale2, \
+    DrawFaceFunc, draw_polyline_face, draw_bspline_face
 
 
 def _find_child(obj, prefix: str) -> App.DocumentObject | None:
@@ -83,7 +84,7 @@ class SectionFeature(ABC):
         sk.addProperty('App::PropertyEnumeration','DrawStyle', 'Section')
         sk.DrawStyle = list(SectionFeature._draw_styles)
         sk.DrawStyle = SectionFeature._default_draw_style
-        sk.Proxy = self
+        set_proxy(sk, self)
 
     def execute(self, sk: SketchObject) -> None:
         geom = self.geometry(sk)
@@ -131,8 +132,7 @@ class SectionFeature(ABC):
 class SectionViewProvider(object):
     def __init__(self, vobj: Gui.ViewProviderDocumentObject) -> None:
         super().__init__()
-        # noinspection unresolved-references
-        vobj.Proxy = self
+        set_proxy(vobj, self)
 
     def updateData(self, sk: SketchObject, prop: str) -> None:
         pass

@@ -3,3 +3,6 @@
 """
 Custom DocumentObject types (aka FeaturePythonObjects)
 """
+
+from ..sections import DataSectionFeature, NACA4SectionFeature
+
