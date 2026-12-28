@@ -1,6 +1,6 @@
 # Foil
 
-Foil generates airfoil profiles as sketches
+Foil generates airfoil profiles as sketches.
 
 ## Dependencies
 

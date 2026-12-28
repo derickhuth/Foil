@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 
-# AirFoilGenerator
+# Foil
 
-AirFoilGenerator does something cool.
+Foil generates airfoil profiles as sketches.
 
 ## What
 

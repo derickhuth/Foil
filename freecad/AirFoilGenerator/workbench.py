@@ -12,7 +12,7 @@ from .resources import Resources
 from .commands import DataSectionCommand, NACA4SectionCommand
 
 
-class AirFoilGeneratorWorkbench(Gui.Workbench):
+class FoilWorkbench(Gui.Workbench):
     MenuText: ClassVar[str] = "Foil"
     ToolTip: ClassVar[str] = "Foil workbench"
     Icon: ClassVar[object | None] = Resources.icon("Foil-wb.svg")

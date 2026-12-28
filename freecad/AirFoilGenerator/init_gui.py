@@ -16,7 +16,7 @@ Keep this file fast - it runs on every FreeCAD GUI startup.
 
 from .resources import Resources
 from .commands import DataSectionCommand, NACA4SectionCommand
-from .workbench import AirFoilGeneratorWorkbench
+from .workbench import FoilWorkbench
 
 # Install icons (optional)
 Resources.gui_register_icons()
@@ -29,5 +29,5 @@ DataSectionCommand.Install()
 NACA4SectionCommand.Install()
 
 # Example workbench
-AirFoilGeneratorWorkbench.Install()
+FoilWorkbench.Install()
 

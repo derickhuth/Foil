@@ -56,7 +56,9 @@
     <url type="repository" branch="main">https://github.com/derickhuth/Foil.git</url>
     <url type="documentation">https://github.com/derickhuth/Foil.git/tree/main/freecad/AirFoilGenerator/resources/docs/</url>
     <url type="bugtracker">https://github.com/derickhuth/Foil.git/issues/</url>
-    <url type="readme">https://github.com/derickhuth/Foil.git/blob/main/freecad/AirFoilGenerator/resources/docs/Overview.md</url>
+    <url type="readme">
+        https://raw.githubusercontent.com/derickhuth/Foil/refs/heads/main/freecad/AirFoilGenerator/resources/docs/Overview.md
+    </url>
 
     <!--[ Content ]-->
 
@@ -65,7 +67,7 @@
 
         <workbench>
             <name>Foil</name>
-            <classname>AirFoilGeneratorWorkbench</classname>
+            <classname>FoilWorkbench</classname>
             <description>Foil workbench</description>
             <subdirectory>./</subdirectory>
             <icon>freecad/AirFoilGenerator/resources/icons/Foil-wb.svg</icon>
