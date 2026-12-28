@@ -1,19 +1,12 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 from collections.abc import Callable
-from typing import Protocol
 
 import FreeCAD as App
 import Part
 import Sketcher
 
 from .geom import Point2, to_vector
-
-
-class HasShapeFuncs(Protocol):
-    def _get_Shape(self) -> Part.Shape: ...
-    def _set_Shape(self, shape: Part.Shape) -> None: ...
-    Shape = property(_get_Shape, _set_Shape)
 
 
 type DrawFaceFunc = Callable[[list[Point2[float]]], Part.Shape]
